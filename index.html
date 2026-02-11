@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorpresa para Camila</title>
+
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/app.js" defer></script>
+</head>
+
+<body>
+  <!-- Aviso solo si NO carga el CSS -->
+  <div id="cssWarning" class="cssWarning" aria-live="polite">
+    ⚠️ No está cargando el CSS. Revisa la ruta: <b>./css/style.css</b>
+  </div>
+
+  <div class="hearts"></div>
+
+  <div class="card">
+    <!-- PANTALLA 1 -->
+    <div id="screenAsk">
+      <div class="title">Estimada Camila</div>
+      <div class="subtitle">
+        <strong>Quieres recibir una sorpresa?</strong>
+      </div>
+
+      <div class="media">
+        <img
+          src="https://i.redd.it/vewwqeyihbaf1.jpeg"
+          alt="Cute">
+      </div>
+
+      <div class="btnRow">
+        <button id="yesBtn">Sí 💖</button>
+        <button id="noBtn">No 💔</button>
+      </div>
+
+      
+    </div>
+
+    <!-- PANTALLA 2 -->
+    <div id="screenYes" style="display:none;">
+      <div class="final">
+        <h2>Con todo respetoo!!!!! </h2>
+        <p><b>Gracias por tu elección(PD abre el pdf 🙏 )</b></p>
+
+        <div class="media">
+          <img
+            src="https://i.makeagif.com/media/12-25-2024/Cyl2FY.gif"
+            alt="Gracias">
+        </div>
+
+        <div class="pdfActions">
+          <a class="download-box"
+             href="./pdf/Para Camila.pdf"
+             target="_blank"
+             rel="noopener">
+            📖 Abrir carta (PDF)
+          </a>
+
+         
+        <button id="backBtn" class="backBtn">↩️ Volver</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detector correcto: revisa variable del CSS -->
+  <script>
+    window.addEventListener("load", () => {
+      const loaded = getComputedStyle(document.documentElement)
+        .getPropertyValue("--css-loaded")
+        .trim();
+
+      const warning = document.getElementById("cssWarning");
+      if (loaded === "1") {
+        warning.style.display = "none";
+      } else {
+        warning.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
